@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Book a Room | Grand Stay{% endblock %}
+{% block content %}
+<section class="page-wrap">
+  <div class="form-intro"><p class="eyebrow">RESERVATION</p><h1>Book your room</h1><p>Enter your details below to create a booking record.</p></div>
+  <form class="booking-form" method="POST">
+    <label>Full name<input name="guest_name" type="text" placeholder="Your full name" required></label>
+    <div class="two-col">
+      <label>Email address<input name="email" type="email" placeholder="name@example.com" required></label>
+      <label>Phone number<input name="phone" type="tel" placeholder="03XXXXXXXXX" required></label>
+    </div>
+    <div class="two-col">
+      <label>Room type<select name="room_type" required><option value="">Select a room</option><option>Standard Room</option><option>Deluxe Room</option><option>Family Suite</option></select></label>
+      <label>Number of guests<select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+    </div>
+    <div class="two-col">
+      <label>Check-in date<input type="date" name="check_in" min="{{ today }}" required></label>
+      <label>Check-out date<input type="date" name="check_out" min="{{ today }}" required></label>
+    </div>
+    <button class="btn" type="submit">Confirm Booking</button>
+  </form>
+</section>
+{% endblock %}

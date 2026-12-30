@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Home | Grand Stay Hotel{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">WELCOME TO GRAND STAY</p>
+    <h1>Comfort, care and a stay to remember.</h1>
+    <p>Find a comfortable room for your next trip. Make your booking in just a few simple steps.</p>
+    <a class="btn" href="{{ url_for('book') }}">Book Your Stay</a>
+  </div>
+</section>
+<section class="section">
+  <div class="section-heading">
+    <p class="eyebrow">OUR ACCOMMODATION</p>
+    <h2>Choose your room</h2>
+  </div>
+  <div class="room-grid">
+    <article class="room-card"><div class="room-art art-one">01</div><div class="room-info"><h3>Standard Room</h3><p>Simple, comfortable room for a relaxing stay.</p><strong>PKR 8,000 / night</strong></div></article>
+    <article class="room-card"><div class="room-art art-two">02</div><div class="room-info"><h3>Deluxe Room</h3><p>Extra space and added comfort for your visit.</p><strong>PKR 12,000 / night</strong></div></article>
+    <article class="room-card"><div class="room-art art-three">03</div><div class="room-info"><h3>Family Suite</h3><p>A spacious option for families and groups.</p><strong>PKR 18,000 / night</strong></div></article>
+  </div>
+</section>
+{% endblock %}

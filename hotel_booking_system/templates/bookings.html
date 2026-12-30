@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Bookings | Grand Stay{% endblock %}
+{% block content %}
+<section class="page-wrap wide">
+  <div class="form-intro"><p class="eyebrow">MANAGEMENT</p><h1>Booking records</h1><p>All booking requests saved in the local database.</p></div>
+  {% if bookings %}
+  <div class="table-wrap"><table><thead><tr><th>ID</th><th>Guest</th><th>Room</th><th>Dates</th><th>Guests</th><th>Contact</th><th>Action</th></tr></thead>
+  <tbody>{% for b in bookings %}<tr><td>#{{ b.id }}</td><td>{{ b.guest_name }}</td><td>{{ b.room_type }}</td><td>{{ b.check_in }}<br>to {{ b.check_out }}</td><td>{{ b.guests }}</td><td>{{ b.email }}<br>{{ b.phone }}</td><td><form method="POST" action="{{ url_for('cancel_booking', booking_id=b.id) }}" onsubmit="return confirm('Delete this booking record?')"><button class="delete-btn" type="submit">Delete</button></form></td></tr>{% endfor %}</tbody></table></div>
+  {% else %}<div class="empty"><h3>No bookings yet</h3><p>Your booking records will appear here.</p><a class="btn" href="{{ url_for('book') }}">Create a booking</a></div>{% endif %}
+</section>
+{% endblock %}
